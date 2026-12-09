@@ -69,7 +69,7 @@ static void volDate(uint8_t* p, int64_t t) { // 17 byte volume descriptor date
     int s = (int)(t % 86400);
     int y, m, d;
     civilFromDays(days, y, m, d);
-    char buf[20];
+    char buf[64];
     snprintf(buf, sizeof buf, "%04d%02d%02d%02d%02d%02d00", y, m, d, s / 3600, (s / 60) % 60, s % 60);
     memcpy(p, buf, 16);
     p[16] = 0;
