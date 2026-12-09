@@ -1,1 +1,68 @@
+name: Build Tavrynexo ISO (Snap)
 
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to the Snap Store (stable channel)?'
+        type: boolean
+        default: false
+
+jobs:
+  # Fast check: compiles the Qt app with Ubuntu's Qt 6, runs the engine tests and starts the app headless.
+  # Compile errors show up here in about a minute, before the slower snap build.
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ qt6-base-dev libgl1-mesa-dev desktop-file-utils
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Engine tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Start the app headless (smoke test)
+        run: QT_QPA_PLATFORM=offscreen ./build/tavrynexo-iso --smoke-test
+
+      - name: Validate the desktop file
+        continue-on-error: true
+        run: desktop-file-validate snap/gui/tavrynexo-iso.desktop
+
+  snap:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the snap
+        id: build
+        uses: snapcore/action-build@v1
+
+      - name: Upload the snap
+        uses: actions/upload-artifact@v4
+        with:
+          name: TavrynexoISO-snap
+          path: ${{ steps.build.outputs.snap }}
+          if-no-files-found: error
+
+      # Publishing needs the repository secret SNAPCRAFT_STORE_CREDENTIALS (see README).
+      # It runs only for version tags (v*) or when you start the workflow manually with "publish" ticked.
+      - name: Publish to the Snap Store (stable)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        uses: snapcore/action-publish@v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable
