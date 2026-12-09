@@ -1,0 +1,10 @@
+name: Get Snapcraft Credentials
+on:
+  workflow_dispatch:
+
+jobs:
+  export-login:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Setup tmate session
+        uses: mxschmitt/action-tmate@v3
