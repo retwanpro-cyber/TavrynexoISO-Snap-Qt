@@ -1,0 +1,55 @@
+name: tavrynexo-iso
+title: Tavrynexo ISO
+base: core24
+version: '1.0.0'
+summary: Create, edit and extract ISO images, with BIOS and UEFI boot support
+description: |
+  Tavrynexo ISO is a fast, reliable tool for working with disc images. Create ISO files
+  from your folders, open and edit existing images, extract their contents, and build
+  bootable images for BIOS and UEFI computers.
+
+  Features:
+  - Create, open, edit and save ISO 9660 images with Joliet long Unicode file names,
+    including files larger than 4 GB
+  - Add files and folders with drag and drop, rename, delete and create folders
+  - Extract selected items or the whole image with a cancellable progress bar
+  - BIOS and UEFI boot images (El Torito) with boot-info-table support for isolinux and GRUB
+  - Capacity bar for CD, DVD and Blu-ray media
+  - MD5, SHA-1 and SHA-256 checksums
+  - Interface in English, Arabic (right-to-left), French, Spanish and Simplified Chinese
+
+  Tavrynexo ISO works entirely on your computer: no ads, no tracking, no network access needed.
+  To work with files on external drives, connect the removable-media interface:
+  sudo snap connect tavrynexo-iso:removable-media
+license: MIT
+grade: stable
+confinement: strict
+icon: snap/gui/tavrynexo-iso.png
+website: https://github.com/radwanalmsora/tavrynexo-iso-linux
+source-code: https://github.com/radwanalmsora/tavrynexo-iso-linux
+issues: https://github.com/radwanalmsora/tavrynexo-iso-linux/issues
+contact: https://github.com/radwanalmsora/tavrynexo-iso-linux/issues
+
+platforms:
+  amd64:
+
+apps:
+  tavrynexo-iso:
+    command: usr/bin/tavrynexo-iso
+    extensions: [kde-neon-6]
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  tavrynexo-iso:
+    plugin: cmake
+    source: .
+    build-packages:
+      - g++
+    cmake-parameters:
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DTVX_BUILD_TESTS=OFF
+    prime:
+      - -usr/share/applications
