@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.radwanalmsora.TavrynexoISO</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Tavrynexo ISO</name>
+  <developer id="io.github.radwanalmsora">
+    <name>Radwan Almsora</name>
+  </developer>
+  <summary>Create, edit and extract ISO files</summary>
+  <summary xml:lang="ar">إنشاء ملفات ISO وتعديلها واستخراجها</summary>
+  <summary xml:lang="fr">Créer, modifier et extraire des ISO</summary>
+  <summary xml:lang="es">Crea, edita y extrae archivos ISO</summary>
+  <summary xml:lang="zh-CN">创建、编辑和提取 ISO 文件</summary>
+  <description>
+    <p>Tavrynexo ISO is a fast, reliable tool for working with disc images. Create ISO files from your folders, open and edit existing images, extract their contents, and build bootable images for BIOS and UEFI computers.</p>
+    <p xml:lang="ar">Tavrynexo ISO أداة سريعة وموثوقة للتعامل مع صور الأقراص. أنشئ ملفات ISO من مجلداتك، وافتح الصور الموجودة وعدّلها، واستخرج محتوياتها، وجهّز صورًا قابلة للإقلاع لأجهزة BIOS وUEFI.</p>
+    <p xml:lang="fr">Tavrynexo ISO est un outil rapide et fiable pour les images disque. Créez des ISO à partir de vos dossiers, modifiez des images existantes, extrayez leur contenu et préparez des images amorçables BIOS et UEFI.</p>
+    <p xml:lang="es">Tavrynexo ISO es una herramienta rápida y fiable para imágenes de disco. Crea ISO a partir de tus carpetas, edita imágenes existentes, extrae su contenido y prepara imágenes de arranque BIOS y UEFI.</p>
+    <p xml:lang="zh-CN">Tavrynexo ISO 是一款快速可靠的光盘映像工具。可用文件夹创建 ISO、编辑现有映像、提取内容，并为 BIOS 和 UEFI 电脑制作可启动映像。</p>
+    <p>Features:</p>
+    <ul>
+      <li>Create, open, edit and save ISO 9660 images with Joliet long Unicode names and files larger than 4 GB</li>
+      <li>Add files and folders with drag and drop, rename, delete and create folders</li>
+      <li>Extract selected items or the whole image with a cancellable progress bar</li>
+      <li>BIOS and UEFI boot images (El Torito) with boot-info-table support</li>
+      <li>Capacity bar for CD, DVD and Blu-ray media</li>
+      <li>MD5, SHA-1 and SHA-256 checksums</li>
+      <li>Interface in English, Arabic (right-to-left), French, Spanish and Simplified Chinese</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.radwanalmsora.TavrynexoISO.desktop</launchable>
+  <provides>
+    <binary>tavrynexo-iso</binary>
+    <mediatype>application/x-iso9660-image</mediatype>
+  </provides>
+  <url type="homepage">https://github.com/radwanalmsora/tavrynexo-iso-linux</url>
+  <url type="bugtracker">https://github.com/radwanalmsora/tavrynexo-iso-linux/issues</url>
+  <categories>
+    <category>Utility</category>
+    <category>Archiving</category>
+  </categories>
+  <keywords>
+    <keyword>ISO</keyword>
+    <keyword>disc image</keyword>
+    <keyword>bootable</keyword>
+    <keyword>UEFI</keyword>
+  </keywords>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-07">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

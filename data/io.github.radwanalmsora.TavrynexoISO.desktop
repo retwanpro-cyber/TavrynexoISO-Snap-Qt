@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Tavrynexo ISO
+Name[ar]=Tavrynexo ISO
+Name[fr]=Tavrynexo ISO
+Name[es]=Tavrynexo ISO
+Name[zh_CN]=Tavrynexo ISO
+GenericName=ISO image tool
+GenericName[ar]=أداة صور ISO
+GenericName[fr]=Outil d'images ISO
+GenericName[es]=Herramienta de imágenes ISO
+GenericName[zh_CN]=ISO 映像工具
+Comment=Create, edit and extract ISO images
+Comment[ar]=إنشاء صور ISO وتعديلها واستخراجها
+Comment[fr]=Créer, modifier et extraire des images ISO
+Comment[es]=Crear, editar y extraer imágenes ISO
+Comment[zh_CN]=创建、编辑和提取 ISO 映像
+Exec=tavrynexo-iso %F
+Icon=io.github.radwanalmsora.TavrynexoISO
+Terminal=false
+Categories=Utility;Archiving;Qt;
+MimeType=application/x-iso9660-image;
+Keywords=ISO;disc;image;bootable;UEFI;extract;
+StartupNotify=true
