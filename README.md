@@ -1,0 +1,1 @@
+# TavrynexoISO-Snap-Qt
