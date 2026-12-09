@@ -1,3 +1,4 @@
+#undef NDEBUG  // asserts below contain the calls under test: they must stay active in Release builds
 #include "../src/iso_core.h"
 #include <iostream>
 #include <cassert>
