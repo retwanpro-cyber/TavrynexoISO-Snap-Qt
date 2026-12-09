@@ -1,10 +1,28 @@
-name: Get Snapcraft Credentials
+name: Export Snapcraft Credentials
+
 on:
   workflow_dispatch:
 
 jobs:
-  export-login:
+  export-creds:
     runs-on: ubuntu-24.04
     steps:
-      - name: Setup upterm session
-        uses: owenthereal/action-upterm@v1
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Export login credentials
+        run: |
+          snapcraft export-login \
+            --snaps tavrynexo-iso \
+            --channels stable,candidate,beta,edge \
+            --acls package_access,package_push,package_release \
+            credentials.txt
+          base64 -w 0 credentials.txt > credentials.b64
+
+      - name: Upload credentials artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapcraft-credentials
+          path: |
+            credentials.txt
+            credentials.b64
