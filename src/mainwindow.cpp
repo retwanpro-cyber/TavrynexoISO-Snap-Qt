@@ -78,7 +78,7 @@ static const char* const kLangName[5] = {"English", "العربية", "Français
 static int g_lang = 0;
 
 static QString Tx(int id) { return QString::fromWCharArray(kStr[id][g_lang]); }
-static QString Tm(int id) { // text without the "\tShortcut" suffix used by the Windows menus
+static QString Tm(int id) { // text without the "\tShortcut" suffix kept in the shared string table
     QString s = Tx(id);
     int p = s.indexOf(QLatin1Char('\t'));
     return p >= 0 ? s.left(p) : s;
