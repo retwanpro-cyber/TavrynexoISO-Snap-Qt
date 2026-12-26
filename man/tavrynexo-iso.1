@@ -1,1 +1,63 @@
-
+.TH TAVRYNEXO\-ISO 1 "December 2026" "tavrynexo\-iso 1.0.0" "User Commands"
+.SH NAME
+tavrynexo\-iso \- create, edit and extract ISO 9660 disc images
+.SH SYNOPSIS
+.B tavrynexo\-iso
+.RI [ FILE ]
+.SH DESCRIPTION
+.B tavrynexo\-iso
+is a graphical tool for working with ISO 9660 disc images.
+It can create an image from files and folders, open and modify an existing
+image, extract its contents, and make bootable images for BIOS and UEFI
+computers.
+.PP
+The window shows the folder tree of the image, the contents of the selected
+folder, and a browser for the files of the computer.
+Files and folders can be added to the image by drag and drop, with the
+.B Add
+button, or from the context menu.
+.PP
+Images are saved with the Joliet extension, which allows long Unicode file
+names, and files larger than 4 GiB are supported.
+Rock Ridge names are read when an image is opened.
+Boot images (El Torito) can be set for BIOS and for UEFI, with optional
+boot\-info\-table patching for isolinux and GRUB.
+The program also calculates MD5, SHA\-1 and SHA\-256 checksums of files.
+.PP
+The interface is available in English, Arabic (right\-to\-left), French,
+Spanish and Simplified Chinese; the language is chosen from the
+.B Options
+menu.
+.PP
+An image is first written to a temporary file next to the target, and replaces
+the target only when it has been written completely, so a failed or cancelled
+save never damages the original.
+.SH OPTIONS
+.TP
+.I FILE
+An ISO image to open at start\-up.
+.PP
+The standard Qt options, such as
+.BR \-style ,
+are also accepted.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/Tavrynexo/ISO.conf
+Per\-user settings (the selected language).
+If
+.B XDG_CONFIG_HOME
+is not set,
+.I ~/.config
+is used.
+.SH ENVIRONMENT
+.TP
+.B XDG_CONFIG_HOME
+Location of the per\-user configuration directory.
+.TP
+.B LANG
+The interface language is chosen from the locale on first start; it can be
+changed later from the
+.B Options
+menu.
+.SH AUTHOR
+Radwan Almsora <retwan.tech@gmail.com>
