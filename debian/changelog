@@ -1,0 +1,16 @@
+tavrynexo-iso (1.0.0-2) unstable; urgency=medium
+
+  * debian/copyright: add a stanza for the AppStream metainfo file under
+    CC0-1.0, matching its metadata_license field
+    (fixes lintian: inconsistent-appstream-metadata-license).
+  * debian/watch: switch to the version 5 format with the GitHub template,
+    which queries the GitHub API instead of scraping the tags web page.
+  * debian/control: add Vcs-Git and Vcs-Browser fields.
+
+ -- Radwan Almsora <retwan.tech@gmail.com>  Sat, 26 Dec 2026 15:06:25 +0000
+
+tavrynexo-iso (1.0.0-1) unstable; urgency=medium
+
+  * Initial release.
+
+ -- Radwan Almsora <retwan.tech@gmail.com>  Sat, 26 Dec 2026 00:00:00 +0000

@@ -1,0 +1,6 @@
+Version: 5
+
+Template: GitHub
+Owner: retwanpro-cyber
+Project: TavrynexoISO-Snap-Qt
+Custom-Version: v?(\d[\d.]*)

@@ -1,0 +1,34 @@
+Source: tavrynexo-iso
+Section: utils
+Priority: optional
+Maintainer: Radwan Almsora <retwan.tech@gmail.com>
+Build-Depends:
+ cmake (>= 3.16),
+ debhelper-compat (= 13),
+ qt6-base-dev,
+Standards-Version: 4.7.4
+Homepage: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt
+Vcs-Browser: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt
+Vcs-Git: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt.git
+Rules-Requires-Root: no
+
+Package: tavrynexo-iso
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Recommends:
+ qt6-translations-l10n,
+Description: ISO image creator, editor and extractor
+ Tavrynexo ISO is a graphical tool for working with ISO 9660 disc images.
+ It creates images from files and folders, edits existing images, extracts
+ their contents and makes bootable images for BIOS and UEFI computers.
+ .
+ Main features:
+  * ISO 9660 with Joliet long Unicode file names; files larger than 4 GiB
+  * folder tree, drag and drop, rename, delete and new folder
+  * extraction of selected items or of the whole image, with progress
+  * El Torito boot images for BIOS and UEFI, with boot-info-table patching
+  * capacity bar for CD, DVD and Blu-ray media
+  * MD5, SHA-1 and SHA-256 checksums
+  * interface in English, Arabic, French, Spanish and Simplified Chinese
