@@ -42,6 +42,31 @@ sudo snap connect tavrynexo-iso:removable-media   # optional: files on external 
 After the store's automated review passes the snap is available with `sudo snap install tavrynexo-iso`.
 Add screenshots and a banner on the snap's page at snapcraft.io (Listing tab). To release an update, raise `version` in `snap/snapcraft.yaml` and push a new tag.
 
+## Debian / Linux Mint package (source package for mentors.debian.net)
+The `debian/` directory builds a native `.deb` (Qt 6, no network access during the build, `DESTDIR` supported).
+Packaging requires: `sudo apt install devscripts debhelper lintian dput cmake qt6-base-dev`
+
+```
+# 1. upstream tarball WITHOUT debian/  ->  ../tavrynexo-iso_1.0.0.orig.tar.gz
+./tools/make-orig.sh
+
+# 2. test build of the binary package (installable on Linux Mint / Debian)
+debuild -us -uc -b
+sudo apt install ../tavrynexo-iso_1.0.0-1_amd64.deb
+
+# 3. signed source upload files
+debuild -S -sa
+
+# 4. checks, then upload
+lintian -EviIL +pedantic ../tavrynexo-iso_1.0.0-1_source.changes
+dput mentors ../tavrynexo-iso_1.0.0-1_source.changes
+```
+Optional CI: the workflow `Build Debian package (lintian check)` (`.github/workflows/debian.yml`) builds the package in Debian unstable,
+runs lintian and uploads the `.deb` + the lintian report as the artifact **TavrynexoISO-debian**.
+
+Before the first upload: file an ITP bug (`reportbug wnpp`), then add `(Closes: #NNNNNN)` to the changelog line
+`* Initial release.` (lintian reports the warning `initial-upload-closes-no-bugs` until you do).
+
 ## Build locally
 ```
 sudo apt install cmake ninja-build g++ qt6-base-dev
@@ -55,6 +80,8 @@ ctest --test-dir build
 snap/              snapcraft.yaml + desktop entry and icon
 src/iso_core.*     portable ISO engine (no Qt)
 src/mainwindow.*   Qt user interface
+man/               manual page
+debian/            Debian source package files
 src/strings.inc    UI texts (5 languages)
 data/              desktop file, metadata, icons installed by CMake
 tests/             engine tests
