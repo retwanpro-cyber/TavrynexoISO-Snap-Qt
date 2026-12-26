@@ -25,10 +25,10 @@ license: MIT
 grade: stable
 confinement: strict
 icon: snap/gui/tavrynexo-iso.png
-website: https://github.com/radwanalmsora/tavrynexo-iso-linux
-source-code: https://github.com/radwanalmsora/tavrynexo-iso-linux
-issues: https://github.com/radwanalmsora/tavrynexo-iso-linux/issues
-contact: https://github.com/radwanalmsora/tavrynexo-iso-linux/issues
+website: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt
+source-code: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt
+issues: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt/issues
+contact: https://github.com/retwanpro-cyber/TavrynexoISO-Snap-Qt/issues
 
 platforms:
   amd64:
